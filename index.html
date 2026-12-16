@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منيو مطعم السلام</title>
+<style>
+html,body{margin:0;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main img{display:block;width:100%;height:auto}
+footer{background:#1b1b1b;color:#fff;text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));line-height:2}
+footer a{color:#ffd166;text-decoration:none;font-weight:600}
+footer .rights{margin-top:10px;padding-top:12px;border-top:1px solid #444;font-size:.95rem}
+footer .lbl{opacity:.8;font-size:.95rem}
+#zoom{display:none;position:fixed;inset:0;background:#000;overflow:auto;z-index:9;-webkit-overflow-scrolling:touch}
+#zoom img{width:250vw;max-width:none;display:block}
+#zoom .x{position:fixed;top:10px;left:10px;background:#fff;color:#000;border-radius:20px;padding:6px 14px;font-size:15px;z-index:10}
+.hint{background:#ffd166;color:#222;text-align:center;font-size:.9rem;padding:6px}
+main img{cursor:zoom-in}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.hint{animation:fadeIn .5s ease both}
+main img{opacity:0;animation:fadeUp .7s ease-out forwards}
+main img:nth-child(1){animation-delay:.1s}
+main img:nth-child(2){animation-delay:.3s}
+footer{opacity:0;animation:fadeIn .6s ease .6s forwards}
+#zoom{animation:fadeIn .25s ease}
+@media (prefers-reduced-motion:reduce){.hint,main img,footer,#zoom{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="hint">اضغط على الصورة للتكبير</div>
+<main>
+<img src="page-1.jpg" alt="منيو مطعم السلام - الصفحة 1" width="3600" height="2545">
+<img src="page-2.jpg" alt="منيو مطعم السلام - الصفحة 2" width="3600" height="2545" loading="lazy">
+</main>
+<footer>
+<div class="lbl">مطور بواسطة</div>
+<div><a href="https://wa.me/201020867958" target="_blank" rel="noopener">Abdulghani Ayman</a></div>
+<div><a href="https://www.facebook.com/Basmalibrary1" target="_blank" rel="noopener">مكتبة بصمة</a></div>
+<div class="rights">جميع الحقوق محفوظه لمطعم السلام</div>
+</footer>
+<div id="zoom"><span class="x">إغلاق ✕</span><img alt=""></div>
+<script>
+var z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.querySelectorAll('main img').forEach(function(i){i.addEventListener('click',function(){zi.src=i.src;z.style.display='block';z.scrollTop=0;z.scrollLeft=0;document.body.style.overflow='hidden'})});
+z.querySelector('.x').addEventListener('click',function(e){e.stopPropagation();z.style.display='none';document.body.style.overflow=''});
+</script>
+</body>
+</html>
